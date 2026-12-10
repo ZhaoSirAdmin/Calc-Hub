@@ -140,15 +140,15 @@ A：本程序未做代码签名。点「更多信息 → 仍要运行」；360 /
 | 项 | 版本 / 位置 |
 | --- | --- |
 | Rust | stable，本机 `rustc 1.100.1`，cargo 1.100.1 |
-| Tauri CLI | `D:\lib\bin\cargo-tauri.exe`（旧机器可能在 `E:\lib\bin`） |
-| Cargo 依赖 | `CARGO_HOME=D:\lib`（本机环境变量；`src-tauri/Cargo.lock` 必须入库） |
-| 编译缓存 | `D:\lib\target\smart-calculator`（和本机其它项目同一套约定）。`package.mjs` 与 `启动开发.bat` 会自动设 `CARGO_TARGET_DIR`，项目目录里不再生成 `target`；直接手敲 `cargo` 时缓存仍落在 `src-tauri/target` |
+| Tauri CLI | `cargo tauri`（在 `%CARGO_HOME%\bin` 或 PATH 中，可用环境变量自定义位置） |
+| Cargo 依赖 | `CARGO_HOME` 可指向项目外的工具链目录（`src-tauri/Cargo.lock` 必须入库） |
+| 编译缓存 | 默认 `$CARGO_TARGET_DIR/smart-calculator`（工具链目录下，不占项目体积）。`package.mjs` 与 `启动开发.bat` 会自动设 `CARGO_TARGET_DIR`，项目目录里不再生成 `target`；直接手敲 `cargo` 时缓存仍落在 `src-tauri/target` |
 | Node | 仅打包脚本和回归脚本需要，Node 24+ |
 | 开发数据 | `启动开发.bat` 会把 `SMARTCALC_DATA_DIR` 指到 `输出/智能计算器/data`，和便携版共用同一份数据；不要同时开两个实例写同一份 |
 | 浏览器 | 回归脚本用系统 Chrome |
 | WebView2 | Win10/11 一般自带 |
 
-`D:\lib`（以及旧机器的 `E:\lib`）是用户工具链目录，任何清理都不要碰；只有一个例外——要腾空间时，可以按项目删 `D:\lib\target\<项目名>` 这个子目录（删掉只影响下次编译速度，代码和数据都不在里面）。
+`CARGO_HOME` 指向的工具链目录不属于本项目，任何清理都不要碰；只有一个例外——要腾空间时，可以按项目删 `$CARGO_TARGET_DIR/<项目名>` 这个子目录（删掉只影响下次编译速度，代码和数据都不在里面）。
 
 ## 命令与产物
 
@@ -162,7 +162,7 @@ node scripts/webcheck/run.js         # 469 项前端回归（需要 Chrome）
 
 | 产物 | 位置 |
 | --- | --- |
-| 裸 exe | `D:\lib\target\smart-calculator\release\smart-calculator.exe`（旧机器 `E:\lib\` 下同名路径；找不到工具链时退回 `src-tauri/target/release`） |
+| 裸 exe | `$CARGO_TARGET_DIR/smart-calculator/release/smart-calculator.exe`；找不到自定义工具链时退回 `src-tauri/target/release` |
 | 便携文件夹版 | `输出/智能计算器/`（exe + data；文件夹名不带版本号） |
 | 安装包（按需） | `node scripts/package.mjs --setup`，setup.exe 落在 `输出/` 根 |
 

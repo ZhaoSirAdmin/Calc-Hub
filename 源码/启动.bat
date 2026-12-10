@@ -8,12 +8,12 @@ exit /b
 cd /d "%~dp0"
 set "APP="
 
-rem 依次找：输出\程序名\ 里的成品、打包裸 exe（编译缓存在工具链目录 D:\lib / E:\lib）
+rem 依次找：输出\程序名\ 里的成品、打包裸 exe（编译缓存在 CARGO_HOME\target 下）
 for /d %%d in ("..\输出\*") do (
   for %%f in ("%%~d\*.exe") do if not defined APP set "APP=%%~f"
 )
 if not defined APP (
-  for %%r in ("D:\lib" "E:\lib") do (
+  for %%r in ("%CARGO_HOME%") do (
     for %%f in ("%%~r\target\smart-calculator\release\*.exe") do if not defined APP set "APP=%%~f"
   )
 )

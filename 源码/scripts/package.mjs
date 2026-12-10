@@ -36,10 +36,12 @@ function copyTree(from, to) {
   }
 }
 
-// 构建环境：本机工具链放在 D:\lib（旧机器可能还在 E:\lib）
-// 编译缓存同样放工具链目录（D:\lib\target\<项目名>），不占项目体积；
-// 找不到工具链时退回默认的 src-tauri/target。
-const toolBase = ['D:\\lib', 'E:\\lib'].find((b) => existsSync(join(b, 'bin', 'cargo-tauri.exe'))) || ''
+// 构建环境：cargo home 可以放在项目之外（由环境变量 CARGO_HOME 指定，
+// 常见于自定义工具链目录）。编译缓存同样放工具链目录，不占项目体积；
+// 找不到自定义工具链时退回默认的 src-tauri/target。
+const cargoHome = process.env.CARGO_HOME || join(process.env.USERPROFILE || '', '.cargo')
+const toolBase =
+  cargoHome && existsSync(join(cargoHome, 'bin', 'cargo-tauri.exe')) ? cargoHome : ''
 const targetDir = toolBase ? join(toolBase, 'target', 'smart-calculator') : join(root, 'src-tauri/target')
 const env = { ...process.env }
 if (toolBase) {

@@ -2,16 +2,11 @@
 chcp 936 >nul
 rem Smart Calculator (Tauri) dev launcher. Double-click to start.
 rem Dev deps live outside the project: cargo home + tauri-cli are auto-detected below.
-if exist "D:\lib\bin\cargo-tauri.exe" (
-  set "CARGO_HOME=D:\lib"
-  set "CARGO_TARGET_DIR=D:\lib\target\smart-calculator"
-  set "PATH=D:\lib\bin;%PATH%"
-)
-if exist "E:\lib\bin\cargo-tauri.exe" (
-  set "CARGO_HOME=E:\lib"
-  set "CARGO_TARGET_DIR=E:\lib\target\smart-calculator"
-  set "PATH=E:\lib\bin;%PATH%"
-  if exist "E:\Rust\rustup" set "RUSTUP_HOME=E:\Rust\rustup"
+if defined CARGO_HOME (
+  if exist "%CARGO_HOME%\bin\cargo-tauri.exe" (
+    set "CARGO_TARGET_DIR=%CARGO_HOME%\target\smart-calculator"
+    set "PATH=%CARGO_HOME%\bin;%PATH%"
+  )
 )
 rem Dev data = the portable output's data folder, so dev and portable share settings
 set "SMARTCALC_DATA_DIR="
