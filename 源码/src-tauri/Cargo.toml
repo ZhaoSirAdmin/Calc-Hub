@@ -1,0 +1,35 @@
+[package]
+name = "smart-calculator"
+version = "1.5.13"
+description = "智能计算器 · 金额 / 税务 / 计算（Tauri 重构版）"
+authors = ["ZhaoSirAdmin"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+# indexmap 1.9.3 的 Cargo.toml 没有 default 特性（只有 std = []），它的 build.rs 靠 autocfg
+# 探测 std；探测失败时 IndexMap<K, V, S> 会退化成「没有默认参数」的版本，而构建依赖链里
+# tauri-build → schemars 0.8.22 的 preserve_order 分支写的是 IndexMap<K, V>（两参数），
+# 于是报 E0107。这里显式打开 std 特性（特性会统一），保证从零编译也能过。
+# 仅为修复特性解析，代码里并不使用；等 tauri-build 升级到不带 schemars 0.8.22 后即可删掉。
+indexmap = { version = "1.9", features = ["std"] }
+
+[lib]
+name = "smart_calculator_lib"
+path = "src/lib.rs"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+thiserror = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+panic = "unwind"

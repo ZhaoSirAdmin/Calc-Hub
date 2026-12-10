@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能计算器 · 金额 / 税务 / 计算</title>
+  <link rel="stylesheet" href="styles/theme.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <div class="window-outer">
+    <div class="main-card">
+      <div class="title-bar" id="titleBar" data-tauri-drag-region>
+        <div class="tb-title" data-tauri-drag-region>智能计算器</div>
+        <div class="tb-actions">
+          <button class="icon-btn" id="btnSettings" type="button" title="设置：模块排序与显示/隐藏">⚙️</button>
+          <button class="icon-btn" id="btnPin" type="button" title="置顶窗口，再次点击取消置顶">📌</button>
+          <span class="dot dot-min" id="dotMin" title="最小化"></span>
+          <span class="dot dot-max" id="dotMax" title="最大化 / 还原"></span>
+          <span class="dot dot-close" id="dotClose" title="关闭"></span>
+        </div>
+      </div>
+      <div class="body">
+        <aside class="sidebar">
+          <div class="section-title">快捷工具</div>
+          <nav class="nav" id="nav"></nav>
+        </aside>
+        <main class="stack" id="stack"></main>
+      </div>
+    </div>
+  </div>
+  <div class="modal-mask hidden" id="modalMask"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/excel.js"></script>
+  <script src="js/template-bar.js"></script>
+  <script src="js/pages/tax.js"></script>
+  <script src="js/pages/security.js"></script>
+  <script src="js/pages/cost.js"></script>
+  <script src="js/pages/income-tax.js"></script>
+  <script src="js/pages/score.js"></script>
+  <script src="js/pages/general.js"></script>
+  <script src="js/pages/sheet.js"></script>
+  <script src="js/settings-dialog.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

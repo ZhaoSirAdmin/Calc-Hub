@@ -1,0 +1,42 @@
+<!-- 智能计算器图标源文件（方案 A：橙底白计算器，小圆角 15.6%）
+     改了配色/尺寸后用 Chrome 渲染成 1024x1024 透明 PNG，再跑：
+       cargo tauri icon <png> --output <临时目录>
+     把生成的 icon.ico 覆盖到 src-tauri/icons/icon.ico，重新 cargo tauri build 即可。 -->
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB84D"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 底板：小圆角（r = 160 / 1024 ≈ 15.6%） -->
+  <rect x="0" y="0" width="1024" height="1024" rx="160" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1024" height="1024" rx="160" fill="url(#hl)"/>
+
+  <!-- 计算器机身 -->
+  <rect x="304" y="200" width="416" height="624" rx="92" fill="#FFFFFF"/>
+
+  <!-- 显示屏 -->
+  <rect x="368" y="268" width="288" height="132" rx="32" fill="#F97316"/>
+
+  <!-- 左两列按键 -->
+  <g fill="#FFD7AE">
+    <rect x="356" y="464" width="88" height="88" rx="26"/>
+    <rect x="468" y="464" width="88" height="88" rx="26"/>
+    <rect x="356" y="576" width="88" height="88" rx="26"/>
+    <rect x="468" y="576" width="88" height="88" rx="26"/>
+    <rect x="356" y="688" width="88" height="88" rx="26"/>
+    <rect x="468" y="688" width="88" height="88" rx="26"/>
+  </g>
+  <!-- 右侧橙色运算符列 -->
+  <g fill="#F97316">
+    <rect x="580" y="464" width="88" height="88" rx="26"/>
+    <rect x="580" y="576" width="88" height="88" rx="26"/>
+    <rect x="580" y="688" width="88" height="88" rx="26"/>
+  </g>
+</svg>

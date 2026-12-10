@@ -1,0 +1,1857 @@
+/* 苹果风格（iOS 深色圆角）全局样式 —— 由 Python 版 data/ui_style.py 的 QSS 移植 */
+
+* {
+  box-sizing: border-box;
+  font-family: var(--font);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-14);
+  overflow: hidden;
+  user-select: none;
+}
+
+input, textarea { user-select: text; }
+.selectable { user-select: text; cursor: text; }
+
+/* ---------- 主卡片 ---------- */
+.window-outer {
+  position: fixed;
+  inset: 0;
+}
+
+.main-card {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  border-radius: var(--r-28);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 14px;
+  overflow: hidden;
+}
+
+/* ---------- 文本 ---------- */
+.section-title { font-size: var(--fs-13); font-weight: 600; color: var(--text-faint); line-height: 1.4; }
+.row-title { font-size: var(--fs-15); flex: none; }
+.row-title.dim { color: var(--text-faint); }
+.suffix { color: var(--text-faint); flex: none; }
+.formula { color: var(--text-faint); font-size: var(--fs-12); line-height: 1.55; white-space: pre-wrap; }
+.page-title { color: var(--text-bright); font-size: var(--fs-18); font-weight: 700; }
+.warn { color: var(--warn); font-size: var(--fs-12); font-weight: 600; min-height: 16px; line-height: 1.4; }
+
+/* ---------- 标题栏 ---------- */
+.title-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 14px 18px 4px 18px;
+  flex: none;
+}
+
+.tb-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: var(--fs-15);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.tb-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+
+.icon-btn {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: var(--r-8);
+  background: var(--border-hi);
+  color: var(--text);
+  font-size: var(--fs-10);
+  line-height: 16px;
+  text-align: center;
+  padding: 0;
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--hover); }
+.icon-btn.checked { background: var(--warn); }
+
+.dot { width: 14px; height: 14px; border-radius: 50%; cursor: pointer; flex: none; }
+.dot-min { background: var(--dot-min); }
+.dot-max { background: var(--ok); }
+.dot-close { background: var(--dot-close); }
+.dot:hover { filter: brightness(1.15); }
+
+/* ---------- 主体：左导航 + 右内容 ---------- */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+  padding: 4px 18px 8px 18px;
+}
+
+.sidebar {
+  width: 150px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.nav { display: flex; flex-direction: column; gap: 6px; }
+
+.nav-btn {
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: var(--r-12);
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nav-btn:hover { background: var(--card); }
+.nav-btn.active { background: var(--card-hi); color: var(--text-bright); }
+
+.stack { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.page-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: auto; }
+.page-scroll.hidden { display: none; }
+
+.page {
+  width: clamp(480px, calc(100% - 60px), 1000px);
+  margin: 0 auto;
+  padding: 8px 24px 16px 24px;
+  /* 撑满滚动区高度，页面里的模板条才能用 margin-top:auto 压到最下面 */
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.page.wide {
+  width: calc(100% - 24px);
+  max-width: none;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.page.fill { min-height: 100%; display: flex; flex-direction: column; }
+
+.page-body { display: flex; flex-direction: column; gap: 12px; flex: 1 0 auto; }
+.page-body.gap-14 { gap: 14px; }
+.page.fill .page-body { flex: 1; min-height: 0; }
+
+/* ---------- iOS 分段控件 ---------- */
+.seg {
+  display: flex;
+  background: var(--card);
+  border-radius: var(--r-11);
+  padding: 3px;
+  gap: 3px;
+}
+
+.seg-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: var(--r-9);
+  color: var(--text-sub);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  padding: 7px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.seg-btn.active { background: var(--border-soft); color: var(--text-bright); }
+
+/* ---------- 输入行 / 输入框 ---------- */
+.row { display: flex; align-items: center; gap: 10px; }
+.row .spacer { flex: 1 1 0; }
+
+.input {
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: var(--r-14);
+  padding: 10px 14px;
+  font-size: var(--fs-16);
+  color: var(--text);
+  text-align: right;
+  flex: none;
+  min-width: 0;
+  font-family: inherit;
+}
+/* 仅横向容器里的输入框参与拉伸分配宽度；纵向容器里保持自身高度 */
+.row .input, .cards-row .input { flex: 1 1 0; }
+.input.left { text-align: left; }
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--text-dim); }
+.input.narrow { flex: none; width: 70px; padding: 10px 8px; }
+
+.textarea {
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: var(--r-14);
+  padding: 10px;
+  font-size: var(--fs-15);
+  color: var(--text);
+  width: 100%;
+  resize: none;
+  line-height: 1.55;
+  font-family: inherit;
+}
+.textarea:focus { border-color: var(--accent); }
+.textarea::placeholder { color: var(--text-dim); }
+
+.h90 { height: 90px; }
+.h110 { height: 110px; }
+.h140 { height: 140px; }
+.h160 { height: 160px; }
+
+/* ---------- 结果卡片 ---------- */
+.card {
+  background: var(--card);
+  border-radius: var(--r-18);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.card-title { color: var(--text-faint); font-size: var(--fs-12); }
+.card-value { font-size: var(--fs-21); font-weight: 700; word-break: break-all; }
+
+.cards-row { display: flex; gap: 10px; }
+.cards-row > .card { flex: 1; }
+.cards-row > .card.wide { flex: 2; }
+.cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ---------- 药丸按钮 ---------- */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.pill {
+  background: var(--card);
+  border: none;
+  border-radius: var(--r-15);
+  color: var(--text-sub);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pill:hover { background: var(--card-hi); }
+.pill.active { background: var(--accent); color: var(--text-bright); }
+
+/* ---------- 长条按钮 ---------- */
+.btn-wide {
+  background: var(--warn);
+  border: none;
+  border-radius: var(--r-25);
+  font-size: var(--fs-17);
+  font-weight: 700;
+  color: var(--text-bright);
+  height: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  flex: none;
+}
+.btn-wide:active { background: var(--warn-soft); }
+
+.btn-plain {
+  background: var(--card);
+  border: none;
+  border-radius: var(--r-23);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--text);
+  height: 42px;
+  cursor: pointer;
+  font-family: inherit;
+  flex: none;
+}
+.btn-plain:active { background: var(--card-hi); }
+
+/* ---------- 税率/小数位等组合 ---------- */
+.rate-picker { display: flex; flex-direction: column; gap: 8px; }
+.param-row { display: flex; align-items: center; gap: 10px; }
+.param { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.param .input { flex: 1; }
+.decimal-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* 保安公司：计算过程（把当前金额与参数代进公式，跟着输入变） */
+.calc-trace {
+  background: var(--panel);
+  border-radius: var(--r-10);
+  padding: 8px 12px;
+  color: var(--text-muted);
+  font-size: var(--fs-12);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+/* 保安公司：点一下就切换「已知的是价税合计 / 不含税金额」 */
+.basis-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid transparent;
+  border-radius: var(--r-10);
+  padding: 5px 11px;
+  color: var(--text);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.basis-toggle:hover { background: var(--card-hi); border-color: var(--border-hi); }
+.basis-toggle:active { background: var(--border-hi); }
+.basis-toggle .swap { color: var(--accent); font-size: var(--fs-14); font-weight: 700; }
+
+/* ---------- 列表 ---------- */
+.list {
+  background: var(--card);
+  border-radius: var(--r-14);
+  font-size: var(--fs-13);
+  overflow-y: auto;
+  padding: 2px 0;
+}
+.list-item {
+  padding: 8px 12px;
+  border-radius: var(--r-10);
+  margin: 2px 5px;
+  color: var(--text);
+  white-space: pre-wrap;
+  line-height: 1.45;
+  cursor: default;
+}
+.list-item:hover { background: var(--card-hi); }
+.list-item.active { background: var(--accent); color: var(--text-bright); }
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: var(--r-4); min-height: 30px; min-width: 30px; }
+::-webkit-scrollbar-thumb:hover { background: var(--hover); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---------- 设置弹窗（覆盖层） ---------- */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  border-radius: var(--r-28);
+  background: var(--mask);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-mask.hidden { display: none; }
+
+.settings-dialog {
+  width: 640px;
+  height: 480px;
+  max-width: calc(100% - 56px);
+  max-height: calc(100% - 56px);
+  background: var(--bg);
+  border-radius: var(--r-28);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 14px;
+}
+
+.settings-dialog .page-scroll { overflow-y: auto; overflow-x: hidden; }
+
+.dialog-panel { display: flex; flex-direction: column; gap: 10px; min-height: 0; flex: 1; overflow-y: auto; }
+.dialog-panel.hidden { display: none; }
+
+.dialog-rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 6px 2px 0;
+}
+
+.settings-row {
+  background: var(--card);
+  border-radius: var(--r-10);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  flex: none;
+}
+.settings-row:hover { background: var(--card-hover); }
+.settings-row.hidden-module { background: var(--panel); }
+.settings-row.flash { background: var(--flash); }
+
+.mini-btn {
+  width: 36px;
+  height: 30px;
+  background: var(--card-hi);
+  border: none;
+  border-radius: var(--r-8);
+  font-size: var(--fs-16);
+  font-weight: 700;
+  color: var(--text-bright);
+  cursor: pointer;
+  flex: none;
+  font-family: inherit;
+}
+.mini-btn:hover { background: var(--hover-2); }
+.mini-btn:active { background: var(--warn); }
+.mini-btn:disabled { background: var(--bg-disabled); color: var(--text-disabled); cursor: default; }
+
+.settings-row .row-title { flex: 1; }
+
+.checkbox { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); cursor: pointer; flex: none; }
+.checkbox input { display: none; }
+.checkbox .box {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--r-4);
+  border: 1px solid var(--border-soft);
+  background: var(--bg);
+  display: inline-block;
+  position: relative;
+  flex: none;
+}
+.checkbox input:checked + .box { background: var(--warn); border-color: var(--warn); }
+.checkbox input:checked + .box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.dialog-btns { display: flex; justify-content: flex-end; gap: 10px; flex: none; }
+.dialog-btns .btn-wide, .dialog-btns .btn-plain { width: 90px; height: 42px; font-size: var(--fs-14); }
+
+/* ---------- 保存公式命名弹窗 ---------- */
+.prompt-dialog {
+  width: 380px;
+  max-width: calc(100% - 80px);
+  background: var(--bg);
+  border-radius: var(--r-20);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.prompt-dialog .input { text-align: left; }
+
+/* ---------- 扩展计算（Excel 式表格） ---------- */
+.sheet-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.sheet-dims { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.sheet-dim-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 8px;
+  background: var(--panel);
+  border-radius: var(--r-10);
+}
+
+.sheet-dim-label { color: var(--text-faint); font-size: var(--fs-12); font-weight: 600; }
+
+.sheet-mini {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--r-7);
+  background: var(--card-hi);
+  color: var(--text);
+  font-size: var(--fs-15);
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.sheet-mini:hover { background: var(--border-hi); }
+.sheet-mini:active { background: var(--border-soft); }
+.sheet-mini:disabled { background: var(--bg-disabled); color: var(--text-disabled); cursor: default; }
+
+.sheet-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+
+.sheet-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--r-16);
+  font-size: var(--fs-13);
+}
+.sheet-btn:disabled { background: var(--bg-disabled); color: var(--text-disabled); cursor: default; }
+.sheet-btn.confirm { background: var(--warn); }
+.sheet-btn.active { background: var(--border-soft); }
+.sheet-btn-danger { color: var(--danger); }
+.sheet-btn-danger:hover { color: var(--danger); }
+
+.sheet-size { color: var(--text-faint); font-size: var(--fs-12); flex: none; }
+
+.sheet-hint {
+  flex: none;
+  color: var(--text-dim);
+  font-size: var(--fs-12);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheet-board {
+  flex: 0 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background: var(--panel);
+  border-radius: var(--r-12);
+}
+
+.sheet-ref {
+  width: 62px;
+  height: 38px;
+  flex: none;
+  background: var(--card);
+  border-radius: var(--r-10);
+  color: var(--text-faint);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-fx { color: var(--text-faint); font-style: italic; font-size: var(--fs-13); flex: none; }
+.sheet-fx-input { font-size: var(--fs-14); height: 38px; padding: 0 12px; border-radius: var(--r-10); }
+
+.sheet-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.sheet-grid { display: grid; gap: 2px; }
+
+.sheet-gutter {
+  background: var(--panel);
+  border-radius: var(--r-6);
+  color: var(--text-faint);
+  font-size: var(--fs-11);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+}
+.sheet-gutter.col-letter { position: sticky; top: 0; z-index: 2; }
+.sheet-gutter.row-num { position: sticky; left: 0; z-index: 2; }
+.sheet-gutter.corner { position: sticky; top: 0; left: 0; z-index: 3; }
+
+.sheet-cell {
+  background: var(--card);
+  border-radius: var(--r-6);
+  height: 34px;
+  min-width: 0;
+  border: 1px solid transparent;
+}
+.sheet-cell.head { background: var(--card-hi); }
+.sheet-cell:focus-within { border-color: var(--accent); }
+
+/* 扩展计算工具栏：清空这种危险动作，hover 时标红 */
+.sheet-btn-danger:hover { color: var(--danger); border-color: var(--danger); }
+
+/* 编辑公式时鼠标框选到的单元格 */
+.sheet-cell.sel {
+  background: var(--select);
+  border-color: var(--accent);
+}
+
+/* 不编辑时拖选的一片单元格（复制/粘贴用） */
+.sheet-cell.range {
+  background: var(--select);
+  border-color: var(--accent);
+}
+
+body.sheet-selecting,
+body.grid-dragging { user-select: none; }
+
+body.sheet-selecting .sheet-cell { cursor: cell; }
+
+.sheet-input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: var(--fs-13-5);
+  padding: 0 8px;
+  font-family: inherit;
+  text-align: center;
+  min-width: 0;
+  border-radius: var(--r-6);
+}
+.sheet-input.err { color: var(--danger); }
+.sheet-cell.head .sheet-input { font-weight: 700; }
+
+.ta-center .sheet-input, .ta-center .pcell { text-align: center; }
+.ta-left .sheet-input, .ta-left .pcell { text-align: left; }
+.ta-right .sheet-input, .ta-right .pcell { text-align: right; }
+
+.sheet-status {
+  flex: none;
+  min-height: 16px;
+  line-height: 1.4;
+  font-size: var(--fs-12);
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sheet-status.err { color: var(--danger); }
+
+/* 扩展计算：示例与用法面板（表格下方，左右两列） */
+.sheet-example {
+  flex: none;
+  max-height: min(280px, 40vh);
+  overflow-y: auto;
+  background: var(--panel);
+  border-radius: var(--r-12);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sheet-example-head { display: flex; align-items: center; gap: 8px; flex: none; }
+.sheet-example-title { flex: 1; font-size: var(--fs-12); font-weight: 600; color: var(--text-faint); }
+.sheet-example-head .sheet-btn { height: 26px; padding: 0 10px; border-radius: var(--r-13); font-size: var(--fs-12); }
+
+.sheet-example-rows { display: grid; grid-template-columns: 170px 1fr; gap: 2px 8px; }
+.ex-in {
+  background: var(--card);
+  border-radius: var(--r-6);
+  padding: 5px 10px;
+  font-size: var(--fs-12-5);
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ex-out { padding: 5px 10px; font-size: var(--fs-12-5); color: var(--text-muted); line-height: 1.4; }
+
+/* 扩展计算：公式函数候选浮层 */
+.sheet-suggest {
+  position: fixed;
+  z-index: 60;
+  min-width: 250px;
+  background: var(--card);
+  border: 1px solid var(--card-hi);
+  border-radius: var(--r-10);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: min(240px, 50vh);
+  overflow-y: auto;
+}
+.sug-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: var(--r-7);
+  cursor: pointer;
+  flex: none;
+}
+.sug-item:hover { background: var(--card-hover); }
+.sug-item.active { background: var(--card-hi); }
+.sug-fn { color: var(--accent); font-weight: 700; font-size: var(--fs-12-5); flex: none; min-width: 64px; }
+.sug-zh {
+  color: var(--text-sub);
+  font-size: var(--fs-11-5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 模板条（各计算页顶部：存模板 / 点模板套用） ---------- */
+.tpl-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 26px;
+  margin-top: auto; /* 页面内容不满一屏时也贴在底部 */
+}
+
+.tpl-label {
+  flex: none;
+  color: var(--text-dim);
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.tpl-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1px 0;
+}
+.tpl-list::-webkit-scrollbar { height: 0; }
+
+.tpl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  max-width: 200px;
+  background: var(--card);
+  border: 1px solid transparent;
+  border-radius: var(--r-13);
+  color: var(--text-sub);
+  font-size: var(--fs-12-5);
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.tpl-chip:hover { background: var(--card-hi); color: var(--text); }
+.tpl-chip.active { background: var(--accent); border-color: var(--accent); color: var(--text-bright); }
+.tpl-chip.active:hover { background: var(--accent); }
+
+.tpl-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.tpl-x {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: var(--fs-10);
+  opacity: 0.35;
+}
+.tpl-chip:hover .tpl-x { opacity: 0.7; }
+.tpl-x:hover { opacity: 1; background: var(--danger); color: var(--text-bright); }
+
+.tpl-chip.add {
+  background: transparent;
+  border: 1px dashed var(--border-hi);
+  color: var(--text-faint);
+}
+.tpl-chip.add:hover { background: transparent; border-color: var(--accent); color: var(--accent); }
+
+/* 模板条右侧的导出 / 导入 */
+.tpl-tools { display: flex; align-items: center; gap: 4px; flex: none; }
+.tpl-tool {
+  background: transparent;
+  border: 1px solid var(--card-hi);
+  border-radius: var(--r-8);
+  color: var(--text-faint);
+  font-size: var(--fs-11-5);
+  font-family: inherit;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.tpl-tool:hover { color: var(--text); border-color: var(--border-hi); background: var(--card); }
+/* 「恢复默认」与模板文件工具之间留点间隔，别被当成同一组 */
+.tpl-reset { margin-right: 6px; }
+
+/* 设置弹窗：对齐方式预览 */
+.align-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.align-preview .pcell {
+  background: var(--card);
+  border-radius: var(--r-6);
+  padding: 6px 8px;
+  font-size: var(--fs-12);
+  color: var(--text);
+  text-align: center;
+}
+.align-preview .pcell.head { background: var(--card-hi); font-weight: 700; }
+
+/* 设置弹窗：导出位置（路径可选中复制，长路径自动折行） */
+.path-box {
+  background: var(--bg);
+  border: 1px solid var(--card-hi);
+  border-radius: var(--r-8);
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: var(--fs-12-5);
+  line-height: 1.55;
+  word-break: break-all;
+  user-select: text;
+}
+.path-box.muted { color: var(--text-sub); }
+
+/* ---------- 备份与恢复（设置 → 关于程序） ---------- */
+.backup-title {
+  margin-top: 2px;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.backup-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.backup-list {
+  display: flex;
+  flex: none; /* 别被弹窗的高度压扁：整块跟着弹窗一起滚 */
+  flex-direction: column;
+  gap: 6px;
+}
+
+.backup-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--panel);
+  border-radius: var(--r-10);
+}
+
+.backup-tag {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: var(--fs-11);
+}
+
+.backup-tag.is-manual { background: var(--select-soft); color: var(--accent); }
+
+.backup-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.backup-time { font-size: var(--fs-13); color: var(--text); }
+
+.backup-meta { font-size: var(--fs-11); color: var(--text-faint); }
+
+.backup-acts { flex: none; display: flex; gap: 6px; }
+
+.backup-act { height: 28px; padding: 0 10px; font-size: var(--fs-12); }
+
+.backup-act.is-danger { color: var(--danger); }
+
+.backup-empty {
+  padding: 10px 12px;
+  background: var(--panel);
+  border-radius: var(--r-10);
+  color: var(--text-faint);
+  font-size: var(--fs-12);
+}
+
+.backup-hint { font-size: var(--fs-11-5); }
+
+.settings-dialog .dialog-btns { margin-top: 10px; }
+
+.hidden { display: none !important; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  z-index: 300;
+  max-width: calc(100% - 80px);
+  padding: 8px 16px;
+  border: 1px solid var(--border-hi);
+  border-radius: var(--r-10);
+  background: var(--card-hi);
+  color: var(--text);
+  font-size: var(--fs-13);
+  line-height: 1.4;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.err { border-color: var(--danger); color: var(--danger); }
+
+.main-card[data-maximized="true"] { border-radius: 0; }
+body[data-maximized="true"] .modal-mask { border-radius: 0; }
+
+/* ---------- 成本测算（保安服务项目） ---------- */
+.cost-params {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px 10px;
+}
+
+.cost-param {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 10px;
+  background: var(--panel);
+  border-radius: var(--r-10);
+}
+
+.cost-param .row-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-13);
+  color: var(--text-muted);
+}
+
+.cost-param-input {
+  flex: none;
+  width: 112px;
+  height: 30px;
+  padding: 4px 8px;
+  font-size: var(--fs-13);
+  border-radius: var(--r-8);
+  text-align: center;
+}
+
+.cost-param-method .seg {
+  flex: none;
+  width: 176px;
+  padding: 2px;
+}
+
+.cost-param-method .seg-btn {
+  padding: 4px 6px;
+  font-size: var(--fs-12);
+}
+
+.cost-warn {
+  min-height: 16px;
+  color: var(--warn);
+  font-size: var(--fs-12);
+  line-height: 1.4;
+}
+
+.cost-auto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cost-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--panel);
+  border-radius: var(--r-10);
+  font-size: var(--fs-12);
+  color: var(--text-faint);
+}
+
+.cost-chip b { color: var(--text); font-size: var(--fs-15); font-weight: 700; }
+
+/* 「取费」这一条可以点开：显示反算费率，同时能填管理费率 / 利润率 */
+.cost-chip.is-clickable { cursor: pointer; }
+.cost-chip.is-clickable:hover,
+.cost-chip.is-open { background: var(--select-soft, var(--panel)); box-shadow: inset 0 0 0 1px var(--accent-line); }
+
+.cost-fee-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.cost-fee-pop {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 40;
+  width: 320px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  cursor: default;
+}
+
+.cost-fee-pop-title {
+  font-size: var(--fs-12);
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.cost-fee-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cost-fee-row-title {
+  flex: 0 0 92px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.cost-fee-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+
+.cost-fee-pop-note {
+  font-size: var(--fs-11-5);
+  line-height: 1.6;
+  color: var(--text-faint);
+  margin: 6px 0 10px;
+}
+
+.cost-fee-clear {
+  font-size: var(--fs-12);
+  padding: 4px 10px;
+}
+
+.cost-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+/* 标题 + 问号（长说明收在问号里） */
+.cost-sec-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cost-help {
+  position: relative;
+  display: inline-flex;
+}
+
+.cost-help-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-11);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cost-help-btn:hover,
+.cost-help-btn.is-open {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.cost-help-pop {
+  position: absolute;
+  left: 0;
+  top: 26px;
+  z-index: 30;
+  width: 440px;
+  max-width: 68vw;
+  max-height: 380px;
+  overflow: auto;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  font-size: var(--fs-12);
+  line-height: 1.75;
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+.cost-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.cost-table-wrap {
+  padding: 8px;
+  overflow-x: auto;
+  background: var(--panel);
+  border-radius: var(--r-12);
+}
+
+.cost-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: var(--fs-12);
+}
+
+.cost-table th {
+  padding: 4px 4px 6px;
+  color: var(--text-faint);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cost-table th:first-child { padding-left: 6px; text-align: center; }
+.cost-table td { padding: 0; }
+
+.cost-th-name, .cost-td-name { min-width: 132px; }
+.cost-th-people, .cost-td-people { min-width: 52px; }
+.cost-th-shift, .cost-td-shift { min-width: 44px; }
+.cost-th-head, .cost-td-head { min-width: 64px; }
+.cost-th-item, .cost-td-item { min-width: 84px; }
+
+/* 成本项表头：左边一个小把手，按住拖动换列序（免得拖输入框时选中文字） */
+/* 把手不占列宽：列名和下面的数字一样居中，把手浮在左边空白上 */
+.cost-th-item { position: relative; cursor: grab; }
+
+.cost-th-grip {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 9px;
+  color: var(--text-faint);
+  font-size: var(--fs-10);
+  line-height: 1;
+  cursor: grab;
+  opacity: 0.5;
+  transition: opacity 0.12s, color 0.12s;
+  user-select: none;
+  pointer-events: none; /* 拖拽靠整块表头，不需要点中把手 */
+}
+
+.cost-th-item:hover .cost-th-grip { opacity: 1; color: var(--accent); }
+
+.cost-th-item:hover .cost-th-grip { opacity: 1; color: var(--accent); }
+.cost-th-grip:active,
+body.cost-col-dragging .cost-th-grip { cursor: grabbing; }
+body.cost-col-dragging { cursor: grabbing; user-select: none; }
+.cost-th-item.is-dragging { opacity: 0.45; }
+.cost-th-item.drop-target { box-shadow: inset 2px 0 0 var(--accent); }
+.cost-th-item.drop-target.drop-after { box-shadow: inset -2px 0 0 var(--accent); }
+.cost-th-calc, .cost-td-calc { min-width: 84px; }
+
+.cost-table th:first-child,
+.cost-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+
+.cost-cell-name { text-align: center; }
+
+.cost-head-box { display: flex; align-items: center; justify-content: center; gap: 2px; }
+
+.cost-head-input {
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: var(--r-6);
+  background: transparent;
+  color: var(--text-faint);
+  font-size: var(--fs-12);
+  font-family: inherit;
+  text-align: center;
+}
+
+.cost-head-input:focus {
+  border-color: var(--accent);
+  background: var(--card);
+  color: var(--text);
+}
+
+.cost-head-del {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-4);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-12);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cost-head-del:hover { background: var(--danger); color: var(--text-bright); }
+
+.cost-name-box { display: flex; align-items: center; gap: 4px; }
+
+.cost-del {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-6);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-15);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cost-del:hover { background: var(--danger); color: var(--text-bright); }
+.cost-del:disabled { opacity: 0.3; cursor: default; }
+
+.cost-cell-input {
+  width: 100%;
+  height: 30px;
+  min-width: 0;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--r-6);
+  background: var(--card);
+  color: var(--text);
+  font-size: var(--fs-12);
+  font-family: inherit;
+  text-align: center;
+}
+
+.cost-cell-input.name { min-width: 90px; text-align: center; }
+.cost-cell-input:focus { border-color: var(--accent); }
+
+/* 按费率自动算的列（管理费 / 利润）：只读，视觉上退回「计算结果」的样子 */
+.cost-cell-input.is-auto {
+  background: transparent;
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.cost-cell-input.is-auto:focus { border-color: var(--border); }
+
+/* 这一格当初填的是算式（=50*3），离开后已折成结果；虚线底边提示「可回看原式」，鼠标停上去有 title */
+.cost-cell-input.is-formula,
+.cost-param-input.is-formula,
+.cost-bid-input.is-formula,
+.cost-bid-tool-input.is-formula {
+  border-bottom: 1px dotted var(--text-muted);
+}
+
+/* 拖选一片单元格时的高亮（复制/粘贴用） */
+.cost-cell-input.is-grid-sel {
+  background: var(--select-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  color: var(--text-bright);
+}
+
+body.grid-dragging { user-select: none; }
+body.grid-dragging .cost-cell-input { cursor: cell; }
+
+.cost-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: var(--r-6);
+  background: var(--bg);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cost-total .cost-num {
+  background: var(--card-hi);
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* 折算人数：班次 > 1 时用强调色，一眼看出这是 24 小时岗折算出来的人 */
+.cost-td-head .cost-num { color: var(--text-faint); }
+.cost-td-head .cost-num.is-multi,
+.cost-total .cost-td-head .cost-num.is-multi { color: var(--accent); font-weight: 700; }
+
+.cost-summary, .cost-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.cost-summary .card, .cost-keys .card {
+  padding: 10px 12px;
+  border-radius: var(--r-12);
+}
+
+.cost-summary .card-value, .cost-keys .card-value { font-size: var(--fs-18); }
+
+/* 成本测算：表格外的基本工资参考提醒（不往单元格里塞小字） */
+.cost-salary-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 12px;
+  background: var(--select-soft);
+  border: 1px solid var(--accent-line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-12);
+}
+
+.cost-salary-hint-main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cost-salary-hint-tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--text-bright);
+  font-size: var(--fs-11);
+  font-weight: 600;
+}
+
+.cost-salary-hint-expr {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-wrap: wrap;
+  color: var(--text-dim);
+  font-size: var(--fs-13);
+}
+
+.cost-salary-hint-expr b { color: var(--text-bright); font-size: var(--fs-15); font-weight: 700; }
+.cost-salary-hint-expr .cost-salary-hint-cap { color: var(--accent); }
+.cost-salary-hint-op { color: var(--text-faint); }
+
+.cost-salary-hint-detail {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--text-dim);
+  font-size: var(--fs-11-5);
+  line-height: 1.6;
+}
+
+.cost-salary-hint-row { white-space: nowrap; }
+.cost-salary-hint-name { color: var(--text); font-weight: 600; }
+.cost-salary-hint-sep { color: var(--border-soft); }
+.cost-salary-hint-flag { font-weight: 600; }
+.cost-salary-hint-flag.is-over { color: var(--danger); }
+.cost-salary-hint-flag.is-under { color: var(--ok); }
+.cost-salary-hint-flag.is-even { color: var(--text-faint); }
+.cost-salary-hint-year { color: var(--text-faint); }
+.cost-salary-hint-inline-cap { color: var(--text-dim); }
+
+/* 成本测算：限价对比（最高限价 − 年合计） */
+.cost-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-12);
+}
+
+.cost-gap-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cost-gap-note { color: var(--text-dim); font-size: var(--fs-11); }
+
+.cost-gap-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cost-gap-item {
+  flex: 1 1 112px;
+  min-width: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  background: var(--card);
+  border-radius: var(--r-10);
+}
+
+.cost-gap-label { color: var(--text-faint); font-size: var(--fs-11); }
+.cost-gap-num { color: var(--text); font-size: var(--fs-16); font-weight: 700; }
+.cost-gap-item.is-result { background: var(--select-soft); }
+.cost-gap-item.is-pct { flex: 0 1 96px; }
+.cost-gap-op {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--text-dim);
+  font-size: var(--fs-15);
+}
+
+/* 成本测算：价税分离表（每个单元格三行：含税 / 不含税 / 税额） */
+.cost-split { display: flex; flex-direction: column; gap: 6px; }
+
+.cost-split-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: var(--fs-12);
+  table-layout: fixed;
+}
+
+.cost-split-table thead th {
+  padding: 2px 8px 4px;
+  color: var(--text-faint);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cost-split-table .cost-split-name { width: 108px; }
+.cost-split-table .cost-split-people { width: 62px; }
+
+.cost-split-row td,
+.cost-split-row th,
+.cost-split-total td,
+.cost-split-total th { padding: 0; }
+
+.cost-split-table .cost-split-name {
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cost-split-table .cost-split-people {
+  text-align: center;
+  color: var(--text-sub);
+  vertical-align: middle;
+}
+
+.cost-split-table .cost-split-cell {
+  padding: 5px 10px;
+  background: var(--bg);
+  border-radius: var(--r-6);
+  vertical-align: middle;
+}
+
+.cost-split-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.cost-split-tag { flex: none; color: var(--text-dim); font-size: var(--fs-11); }
+.cost-split-val {
+  flex: none;
+  color: var(--text);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cost-split-line.is-gross .cost-split-val { font-weight: 700; }
+.cost-split-line.is-net .cost-split-val { color: var(--text-muted); font-weight: 400; }
+.cost-split-line.is-tax .cost-split-val { color: var(--warn); font-weight: 400; }
+
+.cost-split-total th,
+.cost-split-total td { background: var(--card-hi); border-radius: var(--r-6); }
+.cost-split-total .cost-split-name { color: var(--text); font-weight: 700; }
+.cost-split-total .cost-split-people { color: var(--text); font-weight: 700; }
+.cost-split-total .cost-split-val { color: var(--text); }
+.cost-split-total .cost-split-line.is-tax .cost-split-val { color: var(--warn); }
+
+/* 成本测算：让价试算 */
+.cost-bid { display: flex; flex-direction: column; gap: 8px; }
+
+/* 让价试算在报价页：与上方「三档报价 / 关键指标」用一条细线隔开，避免四张指标卡和它糊成一片 */
+.cost-pane-quote .cost-bid {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* 让价试算：快捷让价（整体降 x% / 目标总价 → 一键分摊） */
+.cost-bid-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-10);
+}
+
+.cost-bid-tool-label { color: var(--text-faint); font-size: var(--fs-11); }
+
+.cost-bid-tool-input {
+  width: 56px;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-6);
+  background: var(--card);
+  color: var(--text);
+  font-size: var(--fs-12);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.cost-bid-tool-input.wide { width: 92px; }
+.cost-bid-tool-input::placeholder { color: var(--text-disabled); }
+.cost-bid-tool-input:focus { border-color: var(--accent); outline: none; }
+.cost-bid-tools .sheet-btn { height: 26px; padding: 0 10px; font-size: var(--fs-12); }
+
+.cost-gap-value { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.cost-gap-suffix {
+  flex: none;
+  color: var(--text-faint);
+  font-size: var(--fs-11);
+  font-weight: 600;
+}
+
+.cost-bid-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0 3px;
+  font-size: var(--fs-12);
+  table-layout: fixed;
+}
+
+.cost-bid-table thead th {
+  padding: 2px 6px 4px;
+  color: var(--text-faint);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  text-align: right;
+  padding-right: 8px;
+  white-space: nowrap;
+}
+
+/* 表头与数据同一边对齐：数字列靠右、编制/班次/人数居中，不再头尾错开 */
+.cost-bid-table thead th.cost-split-name,
+.cost-bid-table thead th.cost-bid-posts,
+.cost-bid-table thead th.cost-bid-shift,
+.cost-bid-table thead th.cost-split-people {
+  text-align: center;
+  padding-right: 4px;
+}
+
+.cost-bid-table .cost-split-name { width: 104px; }
+.cost-bid-table .cost-bid-posts { width: 42px; }
+.cost-bid-table .cost-bid-shift { width: 38px; }
+.cost-bid-table .cost-split-people { width: 56px; }
+.cost-bid-table th.is-cut { color: var(--warn); }
+
+.cost-bid-table thead th:last-child { text-align: right; padding-right: 8px; }
+
+.cost-bid-row td,
+.cost-bid-row th,
+.cost-bid-total td,
+.cost-bid-total th { padding: 0; }
+
+.cost-bid-table .cost-split-name {
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cost-bid-table .cost-split-people {
+  text-align: center;
+  color: var(--text-sub);
+}
+
+/* 编制 / 班次：让价表里也能看出「1 个岗 × 3 班 = 3 人」 */
+.cost-bid-table .cost-bid-posts,
+.cost-bid-table .cost-bid-shift {
+  background: var(--bg);
+  border-radius: var(--r-6);
+  color: var(--text-sub);
+  text-align: center;
+  padding: 0 4px;
+  line-height: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-bid-table .cost-bid-shift.is-multi { color: var(--accent); font-weight: 700; }
+
+.cost-bid-total .cost-bid-posts,
+.cost-bid-total .cost-bid-shift { color: var(--text); font-weight: 700; }
+
+.cost-bid-cell {
+  height: 30px;
+  padding: 0 8px;
+  background: var(--bg);
+  border-radius: var(--r-6);
+  color: var(--text-muted);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-bid-cell.is-profit { color: var(--text-sub); }
+.cost-bid-cell.is-cut { color: var(--warn); }
+
+.cost-bid-input {
+  display: block;
+  width: 100%;
+  max-width: 116px;
+  margin-left: auto;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--r-6);
+  background: var(--card);
+  color: var(--text);
+  font-size: var(--fs-12);
+  font-family: inherit;
+  text-align: right;
+}
+
+.cost-bid-input::placeholder { color: var(--text-disabled); }
+.cost-bid-input:focus { border-color: var(--accent); outline: none; }
+.cost-bid-input.is-on { border-color: var(--warn-soft); color: var(--warn); }
+.cost-bid-input.is-bad { border-color: var(--danger); }
+
+.cost-bid-total th,
+.cost-bid-total td {
+  background: var(--card-hi);
+  border-radius: var(--r-6);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.cost-bid-total .cost-split-name { color: var(--text); font-weight: 700; }
+.cost-bid-total .cost-split-people { color: var(--text); font-weight: 700; }
+.cost-bid-total .cost-bid-cell.is-cut { color: var(--warn); }
+
+
+
+.cost-quote-wrap {
+  padding: 8px;
+  overflow-x: auto;
+  background: var(--panel);
+  border-radius: var(--r-12);
+}
+
+.cost-quote {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-12);
+}
+
+.cost-quote th {
+  padding: 5px 8px;
+  color: var(--text-faint);
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cost-quote thead th {
+  color: var(--text-sub);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.cost-quote td {
+  padding: 5px 8px;
+  color: var(--text);
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.cost-q-group th {
+  padding: 5px 8px;
+  border-radius: var(--r-6);
+  background: var(--card-hi);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cost-q-group th.is-current { color: var(--accent); }
+
+.cost-col-main { background: var(--select-soft); }
+.cost-neg { color: var(--danger); }
+
+.cost-notes {
+  padding: 10px 12px;
+  background: var(--panel);
+  border-radius: var(--r-12);
+  color: var(--text-muted);
+  font-size: var(--fs-12);
+  line-height: 1.65;
+}
+
+.cost-note { margin: 0 0 6px; }
+.cost-note:last-child { margin-bottom: 0; }
+
+
+/* ---------- 独立模块窗口 ---------- */
+body.standalone .sidebar { display: none; }
+body.standalone #btnSettings, body.standalone #btnPin { display: none; }
+body.standalone .body { padding: 4px 12px 10px 12px; gap: 0; }
+body.standalone .page {
+  width: 100%;
+  max-width: none;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+body.standalone .tpl-bar { display: none; }
+
+/* 侧栏模块拖出为独立窗口 */
+.nav-btn.tearing { opacity: 0.55; }
+body.nav-tearing, body.nav-tearing * { cursor: grabbing !important; }
+.nav-tear-ghost {
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--border-hi);
+  border-radius: var(--r-10);
+  background: var(--card-hi);
+  color: var(--text);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  pointer-events: none;
+  box-shadow: var(--shadow-pop);
+}
+
+/* 设置：独立窗口开关 */
+.settings-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-radius: var(--r-10);
+}
+.settings-switch .row-title { flex: 1; min-width: 0; font-size: var(--fs-13); }
+
+/* 成本测算：成本/报价两个页签 */
+.cost-tabs-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cost-tabs-row .seg { flex: 1 1 260px; min-width: 180px; }
+.cost-tabs-row .sheet-btn { flex: none; }
+.cost-pane { display: flex; flex-direction: column; gap: 12px; }
+.cost-next {
+  width: 100%;
+  height: 44px;
+  border-radius: var(--r-23);
+  font-size: var(--fs-15);
+}
+.cost-back {
+  align-self: flex-start;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--r-18);
+  font-size: var(--fs-13);
+}
+
+/* 成本测算：计税口径说明 */
+.cost-tax-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-12);
+}
+.cost-tax-title { font-size: var(--fs-13); font-weight: 600; color: var(--text); }
+.cost-tax-text { font-size: var(--fs-12); line-height: 1.5; color: var(--text-muted); }
+.cost-tax-values { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-12); }
+.cost-tax-scope { color: var(--text-dim); }
+.cost-tax-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--r-8);
+}
+.cost-tax-value.is-current { background: var(--select-soft); border-color: var(--border); }
+.cost-tax-value.is-current .cost-tax-label { color: var(--text); font-weight: 600; }
+.cost-tax-label { color: var(--text-sub); }
+.cost-tax-num { font-size: var(--fs-14); font-weight: 700; }
+
+/* 成本测算：公式面板 */
+.cost-formulas {
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-12);
+}
+.cost-formula-text {
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.cost-formula-current { font-size: var(--fs-12); color: var(--text-faint); }
+
+/* 设置：导出位置操作 */
+.export-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

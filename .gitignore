@@ -1,0 +1,8 @@
+源码/src-tauri/target/
+源码/src-tauri/gen/schemas/
+源码/dist/
+源码/node_modules/
+源码/_dev/
+输出/
+*.log
+*.tmp
