@@ -33,7 +33,7 @@ for /d %%d in ("%~dp0..\输出\*") do (
   for %%f in ("%%~d\*.exe") do if not defined APP set "APP=%%~f"
 )
 if not defined APP (
-  for %%r in ("D:\lib" "E:\lib") do (
+  for %%r in ("%CARGO_HOME%") do (
     for %%f in ("%%~r\target\smart-calculator\release\*.exe") do if not defined APP set "APP=%%~f"
   )
 )
@@ -41,7 +41,7 @@ if not defined APP (
 if not defined APP (
   echo [错误] 都没找到 exe：
   echo   %~dp0..\输出\<程序名>\
-  echo   D:\lib\target\smart-calculator\release\  （或 E:\lib 下同名路径）
+  echo   %CARGO_HOME%\target\smart-calculator\release\
   echo 先跑 node scripts\package.mjs，或 cargo tauri build --no-bundle。
   pause
   exit /b 1

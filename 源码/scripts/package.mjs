@@ -171,7 +171,7 @@ console.log('成品：', appDir)
 if (withSetup) console.log('安装包：', join(out, readdirSync(out).find((n) => n.endsWith('-setup.exe'))))
 
 // 打包后清场：只删白名单里的构建缓存/测试产物，.git、示例图、源码、README、锁文件一律不动。
-// 编译缓存正常情况下在 D:\lib\target\smart-calculator（见文件开头），属于工具链目录，
+// 编译缓存正常情况下在 CARGO_TARGET_DIR/smart-calculator（见文件开头），属于工具链目录，
 // 这里**不删**——留着下次打包才快；要腾空间请自己手动删那个目录。
 const alwaysClean = ['dist', '_dev']
 const depClean = ['src-tauri/target', 'src-tauri/gen', 'node_modules']
